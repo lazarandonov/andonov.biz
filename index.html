@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazar Andonov · iOS</title>
+<meta name="description" content="Lazar Andonov — Senior iOS Engineer in Belgrade. 9+ years, 20+ apps shipped in Swift, SwiftUI and TCA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident engineer's calling card, calm and precise
+   IDEA: an iPhone home screen — the apps he shipped are the icons
+   PICTURE: a large phone with a grid of shipped apps, dock = core stack
+   COLOUR and TYPE: white / deep ink, Swift orange as the one hot field; Schibsted Grotesk
+   LAYOUT: name + phone, then a timeline of roles, skills, contact band in orange */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#111418,#eef0f3);--mute:light-dark(#5b6270,#9aa1ad);
+--line:light-dark(#e6e8ec,#23272e);--soft:light-dark(#f4f5f7,#16191e);--acc:#f05138;--acc2:light-dark(#fff0ec,#2a1612)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-weight:800;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.02;font-weight:800;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:800;margin:0 0 24px;text-wrap:balance;letter-spacing:-.01em}
+.role{font-size:20px;font-weight:700;color:var(--acc);margin:0 0 18px}
+.lead{font-size:17px;max-width:60ch;color:var(--mute);margin:0 0 26px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 30px}
+.stats div{font-size:15px;color:var(--mute)}
+.stats strong{display:block;font-size:36px;line-height:1;color:var(--ink);font-weight:800}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* phone */
+.phone{position:relative;width:min(100%,340px);aspect-ratio:9/19;margin:0 auto;border-radius:48px;padding:12px;
+background:linear-gradient(145deg,#2a2d33,#0a0b0d);box-shadow:0 40px 80px -30px rgba(240,81,56,.45),0 0 0 1px #3a3d44 inset}
+.screen{height:100%;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;
+background:radial-gradient(120% 70% at 20% 0%,#ff8a5c 0%,#f05138 38%,#7a1e12 100%)}
+.status{display:flex;justify-content:space-between;color:#fff;font-size:13px;font-weight:700;padding:14px 26px 6px}
+.island{width:96px;height:26px;background:#000;border-radius:20px;margin:-26px auto 10px}
+.grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;padding:14px 16px;align-content:start}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px}
+.ic{width:100%;aspect-ratio:1;border-radius:22%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;
+box-shadow:0 2px 0 rgba(255,255,255,.25) inset,0 6px 12px rgba(0,0,0,.25)}
+.app span{font-size:10.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.dock{margin:8px 10px 12px;padding:10px;border-radius:28px;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dock .ic{font-size:12px}
+.app{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){.app{animation:none}}
+/* experience */
+.jobs{display:grid;gap:0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.when{font-size:15px;color:var(--mute);white-space:nowrap}
+.job h3{margin:0 0 4px;font-size:22px;line-height:1.2}
+.job .co{color:var(--acc);font-weight:700;margin:0 0 10px}
+.job p{margin:0 0 10px;max-width:70ch}
+.job ul{margin:0 0 12px;padding-left:20px;max-width:70ch}
+.job li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+/* skills */
+.alt{background:var(--soft)}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px 40px}
+.skills h3{font-size:17px;margin:0 0 10px}
+.free{display:flex;flex-wrap:wrap;gap:8px}
+.free .tag{background:var(--acc2);border-color:transparent;font-size:14px;padding:6px 12px}
+/* contact */
+.contact{background:var(--acc);color:#fff}
+.contact h2{color:#fff}
+.contact p{font-size:17px;max-width:60ch;margin:0 0 24px}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.p{background:#fff;color:var(--acc)}
+footer{font-size:14px;color:var(--mute);padding:20px max(5vw,16px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:22px;font-size:15px;opacity:.9}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.phone{width:min(100%,300px)}}
+@media(max-width:700px){.job{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <b>Lazar Andonov</b>
+  <a href="#work">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Lazar Andonov</h1>
+    <p class="role">Senior iOS Engineer · Belgrade</p>
+    <p class="lead">I build and ship iOS apps in Swift, SwiftUI and Objective-C — from architecture to App Store release. Healthcare, fintech, banking and real-time sports betting. I like testable code, modern architecture (TCA, MVVM, Swift Concurrency) and turning legacy codebases into clean SwiftUI.</p>
+    <div class="stats">
+      <div><strong>9+</strong>years in iOS</div>
+      <div><strong>20+</strong>apps launched from scratch</div>
+      <div><strong>4</strong>industries</div>
+    </div>
+    <div class="btns">
+      <a class="btn p" href="mailto:lazar@andonov.biz">lazar@andonov.biz</a>
+      <a class="btn" href="#work">See my work</a>
+    </div>
+  </div>
+  <div class="phone" role="img" aria-label="Phone home screen showing apps Lazar has worked on">
+    <div class="screen">
+      <div class="status"><span>9:41</span><span>5G</span></div>
+      <div class="island"></div>
+      <div class="grid" id="apps"></div>
+      <div class="dock" id="dock"></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="jobs" id="jobs"></div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <h2>What I work with</h2>
+  <div class="skills" id="sk"></div>
+  <div style="margin-top:40px">
+    <h3 style="font-size:17px;margin:0 0 10px">Freelance clients</h3>
+    <div class="free" id="free"></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's build your next app</h2>
+  <p>Open to senior iOS roles and freelance projects — new apps, SwiftUI rewrites and Objective-C → Swift migrations.</p>
+  <div class="btns">
+    <a class="btn p" href="mailto:lazar@andonov.biz">Email me</a>
+    <!-- Upiši svoje prave linkove umesto # -->
+    <a class="btn" href="#">LinkedIn</a>
+    <a class="btn" href="#">GitHub</a>
+  </div>
+  <div class="meta"><span>lazar@andonov.biz</span><span>Belgrade, Serbia</span><span>Serbian (native) · English (fluent)</span></div>
+</div></section>
+
+<footer><div class="wrap">© <span id="yr"></span> Lazar Andonov · andonov.biz</div></footer>
+
+<script>
+{
+const apps=[["TopBet","TB","#1d2b53"],["EXPO 2027","EX","#0e7c66"],["AutoBaza","AB","#2a62d9"],["Teladoc","TD","#5b2a86"],
+["Raiffeisen","RB","#e2b007"],["Hövding","HÖ","#20232a"],["Shimano","SP","#0a4ea3"],["OneTraffic","OT","#d94a1e"],
+["Fleaty","FL","#16a085"],["InDiMa","ID","#8e44ad"],["CombMe","CM","#c0392b"],["ApParking","AP","#2c3e50"],
+["Yettel","YT","#3a9b3a"],["HealthLy","HL","#e05a8a"],["Petersons","PE","#7d5a3c"],["Rori","RO","#ff7a45"]];
+const dock=[["Swift","S","#f05138"],["SwiftUI","UI","#1a73e8"],["TCA","TCA","#111"],["XCTest","XT","#3c9a5f"]];
+const icon=(a,i)=>`<div class="app" style="animation-delay:${i*35}ms"><div class="ic" style="background:${a[2]}">${a[1]}</div><span>${a[0]}</span></div>`;
+document.getElementById('apps').innerHTML=apps.map(icon).join('');
+document.getElementById('dock').innerHTML=dock.map((a,i)=>`<div class="ic" style="background:${a[2]}" title="${a[0]}">${a[1]}</div>`).join('');
+
+const jobs=[
+{t:"iOS Engineer",c:"SolveIT d.o.o., Belgrade",w:"Jul 2026 — Present",
+ d:"Own client iOS products end-to-end, from architecture to App Store release, on a modern stack: SwiftUI, TCA, unidirectional data flow and Swift Concurrency.",
+ b:["<b>TopBet</b> — single-handedly rewrote a live sports-betting and casino platform from legacy UIKit to SwiftUI + TCA: live betting engine, bet slip, payments and casino integrations. Real-time odds over WebSockets, reducers covered with XCTest, releases automated with Fastlane.",
+    "<b>EXPO 2027 Belgrade</b> — developed the official iOS app for the specialised exhibition (UIKit, MVVM + Coordinator).",
+    "<b>AutoBaza</b> — built and shipped a native SwiftUI app to the App Store."],
+ s:["Swift","SwiftUI","TCA","Swift Concurrency","Combine","WebSockets","XCTest","Fastlane"]},
+{t:"iOS Developer",c:"Teladoc, Belgrade",w:"Apr 2022 — Jul 2026",
+ d:"Worked on two flagship apps of a global telehealth company: Providers (for clinicians) and Member (for patients).",
+ b:["Built the Mental Health survey module with 20 question types as reusable components.",
+    "Migrated legacy Objective-C components to Swift.",
+    "Optimised sync/async task handling with GCD for better responsiveness.",
+    "Custom calendars and interactive survey elements with rich Core Animation."],
+ s:["Swift","Objective-C","UIKit","Core Animation","GCD","Firebase","Fastlane"]},
+{t:"iOS Developer",c:"Zesium Mobile, Novi Sad",w:"Jan 2019 — Apr 2022",
+ d:"Built client apps from scratch, picking the right architecture (MVC, MVP, MVVM, VIPER) for each project's scale.",
+ b:["Built from scratch: ShimanoPredator and ShimanoTribal (MVP), InDiMa and ApParkingSpot (MVVM + RxSwift), CombMe (MVVM).",
+    "Fleaty — led a UI rework and refactored async handling with GCD.",
+    "Hövding — set up the MVVM architecture, reusable UI components and the networking layer.",
+    "OneTraffic (Objective-C) — accident reporting, radio station list and Spotify integration."],
+ s:["Swift","Objective-C","RxSwift","Alamofire","Firebase","Bitrise"]},
+{t:"iOS Developer",c:"NF Innova, Belgrade",w:"Jul 2018 — Jan 2019",
+ d:"Banking apps: dashboards, accounts, payments, loans and currency exchange.",
+ b:["Raiffeisen Bank Serbia — refactored the dashboard, added push notifications and currency exchange.",
+    "IBQ and APS Malta — built both apps from scratch using MVP."],
+ s:["Objective-C","Swift","SnapKit","Alamofire"]},
+{t:"iOS Developer",c:"OpenRatio, Belgrade",w:"Oct 2017 — Jul 2018",
+ d:"Objective-C app builder for a CMS platform that lets users create their own mobile apps. Implemented side-menu navigation and Stripe payments.",
+ b:[],s:["Objective-C","Stripe"]}];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job">
+ <div class="when">${j.w}</div>
+ <div><h3>${j.t}</h3><p class="co">${j.c}</p><p>${j.d}</p>
+ ${j.b.length?`<ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+ <div class="tags">${j.s.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div></article>`).join('');
+
+const sk=[["Languages & concurrency","Swift · Objective-C · async/await · GCD · Combine · RxSwift"],
+["UI","SwiftUI · UIKit · Core Animation · WidgetKit · VoiceOver · Localization"],
+["Architecture","TCA · MVVM + Coordinator · MVI · VIPER · MVP · MVC"],
+["Networking & data","REST · GraphQL · WebSockets · Socket.IO · WebRTC · Core Data · SwiftData · Realm · Keychain"],
+["Apple frameworks","StoreKit · Apple Pay · HealthKit · MapKit · Core Location · Core Bluetooth · AVFoundation · Core ML · Vision · ARKit"],
+["Integrations","Firebase · Push · Google Maps · Sign in with Apple / Google · Stripe · RevenueCat · 3D Secure"],
+["Testing & CI/CD","XCTest · XCUITest · Instruments · SwiftLint · SPM · Fastlane · Bitrise · Jenkins · Xcode Cloud · TestFlight"],
+["Migration","Objective-C → Swift · UIKit → SwiftUI · SwiftUI + UIKit interop"]];
+document.getElementById('sk').innerHTML=sk.map(([h,v])=>`<div><h3>${h}</h3><div class="tags">${v.split(' · ').map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>`).join('');
+
+const free="Yettel · S-Leasing · MojOne · Lolly · eSanduče · Con.tact · HealthLy · BeyondPulse · BeyondPulse Coach · Rori · M2S · Petersons".split(' · ');
+document.getElementById('free').innerHTML=free.map(x=>`<span class="tag">${x}</span>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
