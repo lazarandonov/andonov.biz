@@ -74,6 +74,9 @@ box-shadow:0 2px 0 rgba(255,255,255,.25) inset,0 6px 12px rgba(0,0,0,.25)}
 .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px 40px}
 .skills h3{font-size:17px;margin:0 0 10px}
 .free{display:flex;flex-wrap:wrap;gap:8px}
+.lnk{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.ftag{text-decoration:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;transition:background .15s}
+.ftag:hover,.ftag:focus-visible{background:var(--acc);color:#fff;outline:none}
 .free .tag{background:var(--acc2);border-color:transparent;font-size:14px;padding:6px 12px}
 /* contact */
 .contact{background:var(--acc);color:#fff}
@@ -90,14 +93,15 @@ footer{font-size:14px;color:var(--mute);padding:20px max(5vw,16px)}
 <body>
 <nav><div class="wrap">
   <b>Lazar Andonov</b>
-  <a href="#work">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  <a href="#work">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
 </div></nav>
 
 <header class="band"><div class="wrap hero">
   <div>
     <h1>Lazar Andonov</h1>
     <p class="role">Senior iOS Engineer · Belgrade</p>
-    <p class="lead">I build and ship iOS apps in Swift, SwiftUI and Objective-C — from architecture to App Store release. Healthcare, fintech, banking and real-time sports betting. I like testable code, modern architecture (TCA, MVVM, Swift Concurrency) and turning legacy codebases into clean SwiftUI.</p>
+    <p class="lead">Senior iOS Engineer with 9+ years of experience building and shipping iOS applications in Swift, SwiftUI, and Objective-C. Launched 20+ apps from scratch across healthcare, fintech, banking, and real-time sports betting, from architecture through App Store release.</p>
+    <p class="lead">Specialized in modern iOS architecture (TCA, MVVM, MVI, VIPER) and Swift Concurrency, with a strong focus on testable, maintainable code. Experienced in leading full legacy-to-SwiftUI rewrites and migrating Objective-C codebases to Swift.</p>
     <div class="stats">
       <div><strong>9+</strong>years in iOS</div>
       <div><strong>20+</strong>apps launched from scratch</div>
@@ -127,8 +131,16 @@ footer{font-size:14px;color:var(--mute);padding:20px max(5vw,16px)}
   <h2>What I work with</h2>
   <div class="skills" id="sk"></div>
   <div style="margin-top:40px">
-    <h3 style="font-size:17px;margin:0 0 10px">Freelance clients</h3>
+    <h3 style="font-size:17px;margin:0 0 10px">Freelance apps · tap to open in the App Store</h3>
     <div class="free" id="free"></div>
+  </div>
+</div></section>
+
+<section class="band" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="jobs">
+    <article class="job"><div class="when">Education</div><div><h3>Megatrend University of Applied Sciences</h3><p class="co">Belgrade</p><p>Computer Science studies</p></div></article>
+    <article class="job"><div class="when">Professional training</div><div><h3>iOS Academy</h3><p class="co">Startit Center</p></div></article>
   </div>
 </div></section>
 
@@ -156,35 +168,40 @@ const icon=(a,i)=>`<div class="app" style="animation-delay:${i*35}ms"><div class
 document.getElementById('apps').innerHTML=apps.map(icon).join('');
 document.getElementById('dock').innerHTML=dock.map((a,i)=>`<div class="ic" style="background:${a[2]}" title="${a[0]}">${a[1]}</div>`).join('');
 
+const L=(n,u)=>`<a class="lnk" href="${u}" target="_blank" rel="noopener">${n}</a>`;
 const jobs=[
 {t:"iOS Engineer",c:"SolveIT d.o.o., Belgrade",w:"Jul 2026 — Present",
- d:"Own client iOS products end-to-end, from architecture to App Store release, on a modern stack: SwiftUI, TCA, unidirectional data flow and Swift Concurrency.",
- b:["<b>TopBet</b> — single-handedly rewrote a live sports-betting and casino platform from legacy UIKit to SwiftUI + TCA: live betting engine, bet slip, payments and casino integrations. Real-time odds over WebSockets, reducers covered with XCTest, releases automated with Fastlane.",
-    "<b>EXPO 2027 Belgrade</b> — developed the official iOS app for the specialised exhibition (UIKit, MVVM + Coordinator).",
-    "<b>AutoBaza</b> — built and shipped a native SwiftUI app to the App Store."],
- s:["Swift","SwiftUI","TCA","Swift Concurrency","Combine","WebSockets","XCTest","Fastlane"]},
+ d:"Own client iOS products end-to-end, from architecture to App Store release. Build exclusively on a modern stack: SwiftUI, The Composable Architecture (TCA), unidirectional data flow, and Swift Concurrency.",
+ b:["<b>TopBet:</b> Single-handedly rewrote a live sports-betting and casino platform from a legacy UIKit codebase to SwiftUI + TCA, covering the live betting engine, bet slip, payments, and third-party casino integrations. Implemented real-time odds and in-play updates over WebSockets with minimal latency. Covered core business logic and reducers with XCTest unit tests; automated releases with Fastlane.",
+    "<b>EXPO 2027 Belgrade:</b> Developed the official iOS app for the EXPO 2027 specialised exhibition in UIKit using MVVM + Coordinator.",
+    "<b>"+L("AutoBaza","https://apps.apple.com/sr/app/auto-baza/id6670338490")+":</b> Built and shipped a native SwiftUI app to the App Store."],
+ s:["Swift","SwiftUI","TCA","Swift Concurrency","Combine","WebSockets","XCTest","REST APIs","Fastlane"]},
 {t:"iOS Developer",c:"Teladoc, Belgrade",w:"Apr 2022 — Jul 2026",
  d:"Worked on two flagship apps of a global telehealth company: Providers (for clinicians) and Member (for patients).",
- b:["Built the Mental Health survey module with 20 question types as reusable components.",
-    "Migrated legacy Objective-C components to Swift.",
-    "Optimised sync/async task handling with GCD for better responsiveness.",
-    "Custom calendars and interactive survey elements with rich Core Animation."],
- s:["Swift","Objective-C","UIKit","Core Animation","GCD","Firebase","Fastlane"]},
+ b:["Built the Mental Health survey module supporting 20 question types, designed as reusable components.",
+    "Migrated legacy Objective-C components to Swift, improving maintainability and readability.",
+    "Optimized sync and async task handling with GCD, improving app responsiveness.",
+    "Developed custom UI components (calendars, interactive survey elements) with rich animations using Core Animation."],
+ s:["Swift","Objective-C","UIKit","Core Animation","GCD","Kingfisher","Firebase","Fastlane"]},
 {t:"iOS Developer",c:"Zesium Mobile, Novi Sad",w:"Jan 2019 — Apr 2022",
- d:"Built client apps from scratch, picking the right architecture (MVC, MVP, MVVM, VIPER) for each project's scale.",
- b:["Built from scratch: ShimanoPredator and ShimanoTribal (MVP), InDiMa and ApParkingSpot (MVVM + RxSwift), CombMe (MVVM).",
-    "Fleaty — led a UI rework and refactored async handling with GCD.",
-    "Hövding — set up the MVVM architecture, reusable UI components and the networking layer.",
-    "OneTraffic (Objective-C) — accident reporting, radio station list and Spotify integration."],
- s:["Swift","Objective-C","RxSwift","Alamofire","Firebase","Bitrise"]},
+ d:"Built multiple client apps from scratch using different architectures (MVC, MVP, MVVM, VIPER), choosing the right pattern for each project's scale.",
+ b:["<b>Built from scratch:</b> ShimanoPredator, ShimanoTribal (MVP) · InDiMa, "+L("ApParkingSpot","https://zesium.com/projects/apparking-spot/")+" (MVVM + RxSwift) · CombMe (MVVM)",
+    "<b>"+L("Fleaty","https://zesium.com/projects/fleaty/")+"</b> (MVVM + RxSwift): led a UI rework and refactored sync/async task handling with GCD.",
+    "<b>Hövding:</b> set up the project architecture (MVVM) and built reusable UI components, helpers, and the networking layer.",
+    "<b>"+L("OneTraffic","https://zesium.com/projects/one-traffic/")+"</b> (Objective-C): implemented accident reporting, a radio station list, and Spotify integration.",
+    "Designed shared, reusable modules so core functionality is written once and reused across the app.",
+    "Maintained and extended existing client apps."],
+ s:["Swift","Objective-C","RxSwift","Alamofire","Kingfisher","Firebase","Bitrise"]},
 {t:"iOS Developer",c:"NF Innova, Belgrade",w:"Jul 2018 — Jan 2019",
- d:"Banking apps: dashboards, accounts, payments, loans and currency exchange.",
- b:["Raiffeisen Bank Serbia — refactored the dashboard, added push notifications and currency exchange.",
-    "IBQ and APS Malta — built both apps from scratch using MVP."],
- s:["Objective-C","Swift","SnapKit","Alamofire"]},
+ d:"Developed banking apps, including dashboards, accounts, payments, loans, and currency exchange.",
+ b:["<b>"+L("Raiffeisen Bank Serbia","https://apps.apple.com/us/app/moja-mbanka-raiffeisen/id1053503191")+":</b> refactored the dashboard, added push notifications and currency exchange.",
+    "<b>IBQ and "+L("APS Malta","https://apps.apple.com/mt/app/myaps/id1454207441")+":</b> built both apps from scratch using MVP.",
+    "Handled bug fixes and hotfixes for existing banking apps."],
+ s:["Objective-C","Swift","SnapKit","EVReflection","Alamofire"]},
 {t:"iOS Developer",c:"OpenRatio, Belgrade",w:"Oct 2017 — Jul 2018",
- d:"Objective-C app builder for a CMS platform that lets users create their own mobile apps. Implemented side-menu navigation and Stripe payments.",
- b:[],s:["Objective-C","Stripe"]}];
+ d:"Worked on an Objective-C app builder for a CMS platform that lets users create custom mobile apps.",
+ b:["Maintained and extended the legacy codebase.","Implemented side-menu navigation and Stripe payments."],
+ s:["Objective-C"]}];
 document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job">
  <div class="when">${j.w}</div>
  <div><h3>${j.t}</h3><p class="co">${j.c}</p><p>${j.d}</p>
@@ -201,8 +218,8 @@ const sk=[["Languages & concurrency","Swift · Objective-C · async/await · GCD
 ["Migration","Objective-C → Swift · UIKit → SwiftUI · SwiftUI + UIKit interop"]];
 document.getElementById('sk').innerHTML=sk.map(([h,v])=>`<div><h3>${h}</h3><div class="tags">${v.split(' · ').map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>`).join('');
 
-const free="Yettel · S-Leasing · MojOne · Lolly · eSanduče · Con.tact · HealthLy · BeyondPulse · BeyondPulse Coach · Rori · M2S · Petersons".split(' · ');
-document.getElementById('free').innerHTML=free.map(x=>`<span class="tag">${x}</span>`).join('');
+const free=[["Yettel","https://apps.apple.com/us/app/moj-telenor/id1004559997"],["S-Leasing","https://apps.apple.com/ch/app/s-leasing-srbija/id1615592195"],["MojOne","https://apps.apple.com/us/app/moj-one/id1605789142"],["Lolly","https://apps.apple.com/rs/app/lolly-kids-learn-english-abc/id1542077063"],["eSanduče","https://apps.apple.com/us/app/esandu%C4%8De/id1529358699"],["Con.tact","https://apps.apple.com/az/app/con-tact/id1628583015"],["HealthLy","https://apps.apple.com/us/app/healthly-therapy-health/id1536292632"],["BeyondPulse","https://apps.apple.com/us/app/beyond-pulse-for-players/id1445128542"],["BeyondPulse Coach","https://apps.apple.com/us/app/beyond-pulse-for-coaches/id1310347404"],["Rori","https://apps.apple.com/rs/app/rori/id6503948889"],["M2S","https://apps.apple.com/in/app/march2success/id6670218248"],["Petersons","https://apps.apple.com/us/app/petersons-test-prep/id1547771930?platform=iphone"]];
+document.getElementById('free').innerHTML=free.map(([n,u])=>`<a class="tag ftag" href="${u}" target="_blank" rel="noopener">${n} <span aria-hidden="true">↗</span></a>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
 }
 </script>
