@@ -44,12 +44,15 @@ h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:800;margin:0 0 
 /* phone */
 .phone{position:relative;width:min(100%,340px);aspect-ratio:9/19;margin:0 auto;border-radius:48px;padding:12px;
 background:linear-gradient(145deg,#2a2d33,#0a0b0d);box-shadow:0 40px 80px -30px rgba(240,81,56,.45),0 0 0 1px #3a3d44 inset}
-.screen{height:100%;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;
+.screen{position:relative;height:100%;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;
 background:radial-gradient(120% 70% at 20% 0%,#ff8a5c 0%,#f05138 38%,#7a1e12 100%)}
 .status{display:flex;justify-content:space-between;color:#fff;font-size:13px;font-weight:700;padding:14px 26px 6px}
 .island{width:96px;height:26px;background:#000;border-radius:20px;margin:-26px auto 10px}
-.grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;padding:14px 16px;align-content:start}
-.app{display:flex;flex-direction:column;align-items:center;gap:5px}
+.grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 10px;padding:10px 16px;align-content:start}
+.app{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;margin:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app:hover .ic{transform:scale(1.07)}.app:active .ic{transform:scale(.92)}
+.app:focus-visible{outline:none}.app:focus-visible .ic{outline:3px solid #fff;outline-offset:2px}
+.ic{transition:transform .15s}
 .ic{width:100%;aspect-ratio:1;border-radius:22%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;
 box-shadow:0 2px 0 rgba(255,255,255,.25) inset,0 6px 12px rgba(0,0,0,.25)}
 .app span{font-size:10.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 1px 2px rgba(0,0,0,.4)}
@@ -57,7 +60,27 @@ box-shadow:0 2px 0 rgba(255,255,255,.25) inset,0 6px 12px rgba(0,0,0,.25)}
 .dock .ic{font-size:12px}
 .app{animation:pop .5s both}
 @keyframes pop{from{opacity:0;transform:scale(.6)}}
-@media(prefers-reduced-motion:reduce){.app{animation:none}}
+/* in-phone browser */
+.web{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;background:#f2f2f7;color:#111;transform:translateY(102%);transition:transform .38s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.web.on{transform:none;visibility:visible}
+.wbar{padding:44px 12px 10px;background:rgba(249,249,251,.96);border-bottom:1px solid #d9d9de;display:flex;align-items:center;gap:8px}
+.wbar button{background:none;border:0;color:#0a66ff;font:600 15px/1 inherit;font-family:inherit;padding:8px 4px;min-height:36px;cursor:pointer}
+.url{flex:1;background:#e4e4ea;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.url b{font-weight:600}
+.wbody{flex:1;overflow:auto;padding:20px 18px 28px;display:flex;flex-direction:column;gap:14px}
+.whead{display:flex;gap:14px;align-items:center}
+.whead .ic{width:76px;flex:none;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.whead h4{margin:0 0 2px;font-size:19px;line-height:1.15}
+.whead p{margin:0;font-size:13px;color:#6b6b73}
+.wget{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:999px;background:#0a66ff;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.wget.alt{background:#e4e4ea;color:#111}
+.wdesc{font-size:14px;line-height:1.5;margin:0;color:#222}
+.wmeta{display:flex;flex-wrap:wrap;gap:6px}
+.wmeta span{font-size:11.5px;background:#fff;border:1px solid #dedee3;border-radius:999px;padding:3px 9px}
+.wnote{font-size:12px;color:#6b6b73;margin:0}
+.home{position:absolute;left:50%;bottom:7px;width:110px;height:5px;margin-left:-55px;border-radius:5px;background:rgba(255,255,255,.75);z-index:4;border:0;padding:0;cursor:pointer}
+.web.on~.home{background:#111}
+@media(prefers-reduced-motion:reduce){.app{animation:none}.web{transition:none}}
 /* experience */
 .jobs{display:grid;gap:0;border-top:1px solid var(--line)}
 .job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
@@ -112,12 +135,17 @@ footer{font-size:14px;color:var(--mute);padding:20px max(5vw,16px)}
       <a class="btn" href="#work">See my work</a>
     </div>
   </div>
-  <div class="phone" role="img" aria-label="Phone home screen showing apps Lazar has worked on">
+  <div class="phone" aria-label="Phone with apps Lazar has worked on. Tap an app to open it.">
     <div class="screen">
       <div class="status"><span>9:41</span><span>5G</span></div>
       <div class="island"></div>
       <div class="grid" id="apps"></div>
-      <div class="dock" id="dock"></div>
+      <div class="dock" id="dock" aria-hidden="true"></div>
+      <div class="web" id="web" role="dialog" aria-modal="false" aria-label="App details" aria-hidden="true">
+        <div class="wbar"><button type="button" id="wback" aria-label="Back to home screen">‹ Back</button><div class="url" id="wurl"></div></div>
+        <div class="wbody" id="wbody"></div>
+      </div>
+      <button type="button" class="home" id="whome" aria-label="Home"></button>
     </div>
   </div>
 </div></header>
@@ -159,13 +187,49 @@ footer{font-size:14px;color:var(--mute);padding:20px max(5vw,16px)}
 
 <script>
 {
-const apps=[["TopBet","TB","#1d2b53"],["EXPO 2027","EX","#0e7c66"],["AutoBaza","AB","#2a62d9"],["Teladoc","TD","#5b2a86"],
-["Raiffeisen","RB","#e2b007"],["Hövding","HÖ","#20232a"],["Shimano","SP","#0a4ea3"],["OneTraffic","OT","#d94a1e"],
-["Fleaty","FL","#16a085"],["InDiMa","ID","#8e44ad"],["CombMe","CM","#c0392b"],["ApParking","AP","#2c3e50"],
-["Yettel","YT","#3a9b3a"],["HealthLy","HL","#e05a8a"],["Petersons","PE","#7d5a3c"],["Rori","RO","#ff7a45"]];
+const AS="https://apps.apple.com/";
+const apps=[
+["TopBet","TB","#1d2b53","","SolveIT d.o.o."],
+["EXPO","EX","#0e7c66","","SolveIT d.o.o."],
+["AutoBaza","AB","#2a62d9",AS+"sr/app/auto-baza/id6670338490","SolveIT d.o.o."],
+["Teladoc","TD","#5b2a86","","Teladoc"],
+["Raiffeisen","RB","#e2b007",AS+"us/app/moja-mbanka-raiffeisen/id1053503191","NF Innova"],
+["APS Malta","AP","#00539b",AS+"mt/app/myaps/id1454207441","NF Innova"],
+["Fleaty","FL","#16a085","https://zesium.com/projects/fleaty/","Zesium Mobile"],
+["OneTraffic","OT","#d94a1e","https://zesium.com/projects/one-traffic/","Zesium Mobile"],
+["Yettel","YT","#3a9b3a",AS+"us/app/moj-telenor/id1004559997","Freelance"],
+["S-Leasing","SL","#d0021b",AS+"ch/app/s-leasing-srbija/id1615592195","Freelance"],
+["MojOne","M1","#ff4f00",AS+"us/app/moj-one/id1605789142","Freelance"],
+["Lolly","LO","#ff5fa2",AS+"rs/app/lolly-kids-learn-english-abc/id1542077063","Freelance"],
+["eSanduče","eS","#1f4e9e",AS+"us/app/esandu%C4%8De/id1529358699","Freelance"],
+["Con.tact","CT","#222",AS+"az/app/con-tact/id1628583015","Freelance"],
+["HealthLy","HL","#e05a8a",AS+"us/app/healthly-therapy-health/id1536292632","Freelance"],
+["BP Player","BP","#0f9bd7",AS+"us/app/beyond-pulse-for-players/id1445128542","Freelance"],
+["BP Coach","BC","#0b6f9c",AS+"us/app/beyond-pulse-for-coaches/id1310347404","Freelance"],
+["Rori","RO","#ff7a45",AS+"rs/app/rori/id6503948889","Freelance"],
+["M2S","MS","#6c3fc4",AS+"in/app/march2success/id6670218248","Freelance"],
+["Petersons","PE","#7d5a3c",AS+"us/app/petersons-test-prep/id1547771930?platform=iphone","Freelance"]];
 const dock=[["Swift","S","#f05138"],["SwiftUI","UI","#1a73e8"],["TCA","TCA","#111"],["XCTest","XT","#3c9a5f"]];
-const icon=(a,i)=>`<div class="app" style="animation-delay:${i*35}ms"><div class="ic" style="background:${a[2]}">${a[1]}</div><span>${a[0]}</span></div>`;
-document.getElementById('apps').innerHTML=apps.map(icon).join('');
+document.getElementById('apps').innerHTML=apps.map((a,i)=>`<button type="button" class="app" data-i="${i}" style="animation-delay:${i*30}ms" aria-label="Open ${a[0]}"><span class="ic" style="background:${a[2]}">${a[1]}</span><span>${a[0]}</span></button>`).join('');
+const web=document.getElementById('web'),wurl=document.getElementById('wurl'),wbody=document.getElementById('wbody');
+let last=null;
+function openApp(i,btn){
+  const [n,ab,col,u,sub]=apps[i];last=btn;
+  const host=u?new URL(u).hostname:"andonov.biz";
+  const store=u.includes('apps.apple.com');
+  wurl.innerHTML=`<b>${host}</b>${u?new URL(u).pathname.split('/').slice(0,3).join('/'):'/#work'}`;
+  wbody.innerHTML=`<div class="whead"><span class="ic" style="background:${col}">${ab}</span><div><h4>${n}</h4><p>${sub}</p></div></div>
+  ${u?`<a class="wget" href="${u}" target="_blank" rel="noopener">${store?'Open in App Store':'Open project page'} ↗</a>`:`<a class="wget alt" href="#work" id="wjump">See it in Experience</a><p class="wnote">Not listed on the public App Store.</p>`}
+  ${u?`<p class="wnote">${u.replace('https://','')}</p>`:''}`;
+  web.classList.add('on');web.setAttribute('aria-hidden','false');
+  document.getElementById('wback').focus({preventScroll:true});
+  const j=document.getElementById('wjump');if(j)j.addEventListener('click',closeApp);
+}
+function closeApp(){if(!web.classList.contains('on'))return;web.classList.remove('on');web.setAttribute('aria-hidden','true');if(last)last.focus({preventScroll:true});}
+document.getElementById('apps').addEventListener('click',e=>{const b=e.target.closest('.app');if(b)openApp(+b.dataset.i,b)});
+document.getElementById('wback').addEventListener('click',closeApp);
+document.getElementById('whome').addEventListener('click',closeApp);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeApp()});
 document.getElementById('dock').innerHTML=dock.map((a,i)=>`<div class="ic" style="background:${a[2]}" title="${a[0]}">${a[1]}</div>`).join('');
 
 const L=(n,u)=>`<a class="lnk" href="${u}" target="_blank" rel="noopener">${n}</a>`;
